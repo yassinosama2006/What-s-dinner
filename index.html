@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        <div class="logo-text">
+          <h1>What's For Dinner</h1>
+          <p>Your daily meal inspiration</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn"><i class="fa-regular fa-bookmark"></i></button>
+        <button class="nav-btn"><i class="fa-solid fa-history"></i></button>
+        <button class="nav-btn"><i class="fa-solid fa-gear"></i></button>
+        <div class="profile-avatar">
+          <img
+            src="./images/imgi_1_avatar-4.jpg"
+            alt="Profile"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div class="recipe-card">
+        <div class="image-section">
+          <img id="recipe-img" src="" alt="" class="recipe-img" />
+          <div class="rating-badge">
+            <i class="fa-solid fa-star"></i>
+            <span id="recipe-rating"></span>
+          </div>
+          <div class="time-info-card">
+            <div class="time-stat">
+              <i class="fa-regular fa-clock icon-prep"></i>
+              <span class="stat-label">Prep Time</span>
+              <span id="prep-time" class="stat-value"></span>
+            </div>
+            <div class="time-stat">
+              <i class="fa-solid fa-fire-burner icon-cook"></i>
+              <span class="stat-label">Cook Time</span>
+              <span id="cook-time" class="stat-value"></span>
+            </div>
+            <div class="time-stat">
+              <i class="fa-solid fa-users icon-servings"></i>
+              <span class="stat-label">Servings</span>
+              <span id="servings" class="stat-value"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="details-section">
+          <div class="tags-row">
+            <span id="tag-level" class="tag tag-level"></span>
+            <span id="tag-cuisine" class="tag tag-cuisine"></span>
+            <div class="action-buttons">
+              <button class="btn-circle active">
+                <i class="fa-solid fa-bookmark"></i>
+              </button>
+              <button class="btn-circle">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+
+          <h2 id="recipe-title" class="recipe-title"></h2>
+          <p id="recipe-desc" class="recipe-description"></p>
+
+          <div id="alert-box" class="alert-box" style="display: none">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <div class="alert-title">Extended Preparation Time</div>
+              <div class="alert-desc">
+                This recipe requires more than 45 minutes to prepare/cook. Plan
+                accordingly!
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs-nav">
+            <button class="tab-item active" onclick="switchTab('ingredients')">
+              <i class="fa-solid fa-list-ul"></i> Ingredients
+            </button>
+            <button class="tab-item" onclick="switchTab('instructions')">
+              <i class="fa-solid fa-book-open"></i> Instructions
+            </button>
+            <button class="tab-item" onclick="switchTab('nutrition')">
+              <i class="fa-solid fa-chart-pie"></i> Nutrition
+            </button>
+            <button class="tab-item" onclick="switchTab('tips')">
+              <i class="fa-regular fa-lightbulb"></i> Chef's Tips
+            </button>
+          </div>
+
+          <div id="dynamic-container" class="dynamic-content-container"></div>
+          <div class="footer-action" style="display: flex; gap: 12px">
+            <button
+              class="btn-refresh"
+              onclick="prevRecipe()"
+              style="
+                background-color: #707e94;
+                box-shadow: 0 4px 12px rgba(112, 126, 148, 0.2);
+              "
+            >
+              <i class="fa-solid fa-arrow-left"></i> Previous Recipe
+            </button>
+            <button class="btn-refresh" onclick="changeRecipe()">
+              <i class="fa-solid fa-rotate"></i> Try Another Recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./JS/index.js"></script>
+  </body>
+</html>
